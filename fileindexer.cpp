@@ -2,7 +2,7 @@
 #include "database.h"
 #include "configreader.h"
 #include <QDebug>
-
+#include <QMessageBox>
 
 void FileIndexer::indexDirectory(const QString& path) {
     QDir dir(path);

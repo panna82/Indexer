@@ -6,7 +6,6 @@
 QSqlDatabase Database::db;
 
 bool Database::connect() {
-//void Database::connect() {
     db = QSqlDatabase::addDatabase("QPSQL");
     db.setHostName(ConfigReader::getDbHost());
     db.setPort(ConfigReader::getDbPort());
@@ -14,24 +13,17 @@ bool Database::connect() {
     db.setUserName(ConfigReader::getDbUsername());
     db.setPassword(ConfigReader::getDbPassword());
 
-    bool status;
-    QString message;
 
     if (!db.open()) {
-       // message = "Connection with database failed" + db.lastError().text();
-        //QMessageBox::information(nullptr, "Error", "Connection with database failed" + db.lastError().text());
-        //qDebug() << "Error: connection with database failed" << db.lastError().text();
-       // return false;
-        status = false;
+        QMessageBox::information(nullptr, "Ошибка", "Ошибка подключения к БД " + db.lastError().text());
+        //qDebug() << "Ошибка: Ошибка подключения к БД " << db.lastError().text();
+        exit(EXIT_FAILURE);
+        //return false;
     }
-    qDebug() << "Connected to database successfully";
-    message ="Connected to database successfully";
-    //QMessageBox::information(nullptr, "Message", "Connected to database successfully");
-    return true;
-    status = true;
 
-    //emit sig_SendMessageConnection(message);
-    return status;
+    qDebug() << "Подключение к БД успешно";
+    QMessageBox::information(nullptr, "Message", "Подключение к БД успешно");
+    return true;
 }
 
 void Database::createTables() {

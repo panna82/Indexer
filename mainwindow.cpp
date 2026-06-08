@@ -23,6 +23,7 @@ MainWindow::~MainWindow()
 void MainWindow::on_pushButton_clicked()
 {
     // Читаем конфигурацию
+    //ConfigReader::getSettings;
     QString startDir = ConfigReader::getStartDirectory();
     if (startDir.isEmpty()) {
         QMessageBox::information(nullptr, "Ошибка", "Start directory not specified in config.ini");
@@ -30,11 +31,15 @@ void MainWindow::on_pushButton_clicked()
     else {
     // Подключаемся к базе данных
     ui->textEdit->append("Подключаемся к базе данных.");
+
     QMessageBox::information(nullptr, "Сообщение", "Подключаемся к базе данных.");
 
     if (!Database::connect()) {
         QMessageBox::information(nullptr, "Ошибка", "Не удалось подключиться к базе данных.");
+
     }
+    else
+    {
 
     // Создаём таблицы, если их нет
     ui->textEdit->append("Создаём таблицы.");
@@ -52,5 +57,6 @@ void MainWindow::on_pushButton_clicked()
     QMessageBox::information(nullptr, "Сообщение", "Индексация завершена");
     //qDebug() << "Indexing completed";
 }
+    }
 }
 

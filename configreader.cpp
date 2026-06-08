@@ -1,5 +1,6 @@
 #include "configreader.h"
 
+
 QSettings* ConfigReader::getSettings() {
     static QSettings settings("config.ini", QSettings::IniFormat);
     return &settings;
